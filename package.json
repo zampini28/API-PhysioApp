@@ -1,0 +1,24 @@
+{
+  "name": "physioapp",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build:pug": "pug src/views/pages -o dist",
+    "watch:pug": "pug src/views/pages -o dist -w",
+    "build:css": "sass src/scss:dist/css",
+    "watch:css": "sass --watch src/scss:dist/css",
+    "build:js": "mkdir -p dist/js && cp src/js/script.js dist/js/",
+    "build": "npm run clean && npm-run-all --parallel build:pug build:css build:js",
+    "watch": "npm-run-all --parallel watch:pug watch:css"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "npm-run-all": "^4.1.5",
+    "pug-cli": "^1.0.0-alpha6",
+    "sass": "^1.90.0"
+  }
+}

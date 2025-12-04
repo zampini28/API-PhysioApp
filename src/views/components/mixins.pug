@@ -1,0 +1,17 @@
+mixin endpoint(method, path, permissions, description)
+  -
+    const methodClass = method.toLowerCase()
+  .endpoint
+    span.method(class=methodClass)= method
+    span= path
+  if permissions
+    .permissions
+      strong Permissões: 
+      code= permissions
+  if description
+    p= description
+  if block
+    h4 Corpo da Requisição
+    pre
+      code.language-json
+        block

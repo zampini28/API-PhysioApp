@@ -1,0 +1,67 @@
+include ../components/mixins.pug
+
+section#introduction
+  h2 Introdução
+  p Bem-vindo à API RESTful versão 1 #[code v1] da plataforma PhysioApp. Nosso design é guiado por segurança, robustez e uma experiência de desenvolvedor profissional.
+  p
+    b Base URL: 
+    code https://api.physioapp.com/v1
+
+section#authentication
+  h2 Autenticação
+  p A API usa #[b JSON Web Tokens (JWT)] para autenticação, enviados como um Bearer Token no cabeçalho #[code Authorization].
+  pre
+    code Authorization: Bearer <your_jwt_access_token>
+  p O fluxo usa Tokens de Acesso de curta duração (15-60 minutos) e Tokens de Atualização de longa duração (7 dias) para sessões persistentes e seguras.
+  h3 Login
+  +endpoint("POST", "/auth/tokens", null, "Autentia um usuário e retorna um par de tokens de acesso/atualização.")
+  h3 Redefinição de Senha
+  p Nosso fluxo de redefinição de senha é um processo seguro de duas etapas para proteger as contas dos usuários.
+  +endpoint("POST", "/auth/password-reset-requests", null, "Inicia o fluxo. Uma mensagem de sucesso genérica é sempre retornada para evitar a enumeração de usuários.")
+  +endpoint("POST", "/auth/password-resets", null, "Completa o fluxo definindo uma nova senha usando um token válido do e-mail de redefinição.")
+
+section#authorization
+  h2 Autorização
+  p A API impõe Controle de Acesso Baseado em Função (RBAC). A função de um usuário é codificada em seu JWT e determina suas permissões de acesso.
+  h4 Funções
+  ul
+    li
+      b ROLE_PHYSIO
+      | : Um fisioterapeuta licenciado. Pode gerenciar seu perfil e todos os dados clínicos associados.
+    li
+      b ROLE_PATIENT
+      | : Um paciente. Pode visualizar seus próprios dados e interagir com seu fisioterapeuta designado.
+    li
+      b ROLE_ADMIN
+      | : Um administrador do sistema. Pode gerenciar usuários e configurações do sistema.
+
+section#conventions
+  h2 Convenções Comuns
+  h3 Tratamento de Erros
+  p Erros retornam um código de status HTTP padrão e um corpo de erro JSON consistente.
+  pre
+    code.language-json.
+      {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Os dados fornecidos são inválidos.",
+          "details": [
+            {
+              "field": "phone",
+              "issue": "O número de telefone deve estar no formato E.164."
+            }
+          ]
+        }
+      }
+  h3 Paginação
+  p Endpoints que retornam listas são paginados usando os parâmetros de consulta #[code limit] e #[code offset]. A resposta inclui um objeto #[code pagination].
+  pre
+    code.language-json.
+      {
+        "pagination": {
+          "totalItems": 127,
+          "limit": 20,
+          "offset": 40
+        },
+        "data": [ ... ]
+      }

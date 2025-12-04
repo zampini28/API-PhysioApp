@@ -1,0 +1,189 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+$method-colors: (
+    "post": var(--method-post),
+    "get": var(--method-get),
+    "patch": var(--method-patch),
+    "delete": var(--method-delete)
+);
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    background-color: var(--color-nav-bg);
+    border-right: 1px solid var(--border-color);
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    box-shadow: 2px 0 5px var(--shadow-color);
+
+    @include mobile {
+        display: none;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        margin: 0 0 10px;
+        color: var(--color-primary);
+    }
+
+    p {
+        font-size: 0.9rem;
+        color: var(--color-secondary);
+        margin-bottom: 20px;
+    }
+
+    a {
+        display: block;
+        color: var(--color-text);
+        text-decoration: none;
+        padding: 8px 0;
+        margin: 5px 0;
+        font-weight: 500;
+        border-left: 3px solid transparent;
+        padding-left: 15px;
+        transition: all 0.2s ease;
+
+        &.active,
+        &:hover {
+            color: var(--color-primary);
+            border-left-color: var(--color-primary);
+            background-color: var(--color-code-bg);
+        }
+    }
+}
+
+.main-content {
+    margin-left: 280px;
+    padding: 40px;
+    width: calc(100% - 280px);
+
+    @include mobile {
+        margin-left: 0;
+        width: 100vw;
+        overflow-x: clip;
+    }
+}
+
+.endpoint {
+    font-family: $font-stack-mono;
+    font-size: 1.1rem;
+    padding: 10px 15px;
+    background-color: var(--color-code-bg);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    overflow-x: scroll;
+    white-space: nowrap;
+
+    .method {
+        font-weight: bold;
+        padding: 5px 10px;
+        border-radius: 3px;
+        margin-right: 15px;
+        color: white;
+        text-transform: uppercase;
+
+        @each $name, $color in $method-colors {
+            &.#{$name} {
+                background-color: $color;
+            }
+        }
+    }
+}
+
+.permissions {
+    background-color: rgba(13, 110, 253, 0.05);
+    border-left: 4px solid var(--color-primary);
+    padding: 15px;
+    margin: 20px 0;
+    font-size: 0.95rem;
+    border-radius: 0 5px 5px 0;
+
+    strong {
+        color: var(--color-primary);
+    }
+}
+
+.theme-switcher {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    cursor: pointer;
+    background-color: var(--color-code-bg);
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+.mobile-button {
+    @include desktop {
+        display: none;
+    }
+
+    @include mobile {
+        font-size: 2rem;
+        cursor: pointer;
+        background-color: transparent;
+        color: black;
+        border: none;
+    }
+}
+
+.close-button {
+    @include desktop {
+        display: none !important;
+    }
+
+    @include mobile {
+        position: absolute;
+        top: 0;
+        right: 25px;
+        font-size: 36px;
+        margin-left: 50px;
+    }
+}
+
+.mobile-menu {
+    @include desktop {
+        display: none;
+    }
+
+    @include mobile {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 24px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+
+        span {
+            width: 100%;
+            height: 3px;
+            background: #333;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+    }
+}
+
+.github-icon {
+  position: absolute;
+  top: 45px;
+  right: 40px;
+  cursor: pointer;
+  
+  &:hover {
+    opacity: 0.7;
+  }
+
+}

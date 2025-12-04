@@ -1,0 +1,38 @@
+include ../components/mixins.pug
+
+section#consultations
+  h2 Consultas
+  h3 Agendar uma nova Consulta
+  +endpoint('POST', '/consultas', 'ROLE_PHYSIO')
+    | {
+    |   "patientId": "pac_123",
+    |   "consultationTime": "2025-11-15T14:00:00Z",
+    |   "modality": "REMOTE",
+    |   "notes": "Avaliação inicial de dor lombar."
+    | }
+  h3 Obter uma única Consulta
+  +endpoint('GET', '/consultas/{id}', 'ROLE_PHYSIO, ROLE_PATIENT (if assigned)')
+
+section#exercise-plans
+  h2 Planos de Exercícios
+  h3 Criar e atribuir um Plano de Exercícios
+  +endpoint('POST', '/exercise-plans', 'ROLE_PHYSIO')
+    | {
+    |   "patientId": "pac_123",
+    |   "planName": "Força Lombar Inicial",
+    |   "instructions": "Realizar 3 vezes por semana.",
+    |   "exercises": [
+    |     { "name": "Alongamento Gato-Vaca", "sets": 3, "reps": 10 },
+    |     { "name": "Ponte de Glúteos", "sets": 3, "reps": 12 }
+    |   ]
+    | }
+
+section#chat
+  h2 Chat
+  h3 Enviar uma Mensagem
+  +endpoint('POST', '/chats/{chatId}/messages', 'ROLE_PHYSIO, ROLE_PATIENT (if member)')
+    | {
+    |   "textContent": "Olá! Apenas um lembrete sobre seus exercícios."
+    | }
+  h3 Obter Histórico de Mensagens
+  +endpoint('GET', '/chats/{chatId}/messages', 'ROLE_PHYSIO, ROLE_PATIENT (if member)')

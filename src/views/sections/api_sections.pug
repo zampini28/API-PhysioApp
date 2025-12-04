@@ -1,0 +1,31 @@
+include ../components/mixins.pug
+
+section#physiotherapists
+  h2 Fisioterapeutas
+  h3 Registrar um novo Fisioterapeuta
+  +endpoint('POST', '/fisioterapeutas', 'Public', null)
+    | {
+    |   "crefito": "12345-F",
+    |   "username": "alice.silva",
+    |   "fullname": "Alice Silva Carvalho",
+    |   "email": "alice.silva@email.com",
+    |   "phone": "+5511912345678",
+    |   "password": "aVeryStrongPassword123"
+    | }
+  h3 Obter perfil do Fsioterapeuta atual
+  +endpoint('GET', '/fisioterapeutas/me', 'ROLE_PHYSIO')
+  h3 Atualizar perfil do Fisioterapeuta atual
+  +endpoint('PATCH', '/fisioterapeutas/me', 'ROLE_PHYSIO')
+
+section#patients
+  h2 Pacientes
+  h3 Criar um novo Paciente
+  +endpoint('POST', '/pacientes', 'ROLE_PHYSIO', 'Cria uma nova conta de paciente vinculada ao fisioterapeuta autenticado.')
+    | {
+    |   "fullname": "John Doe",
+    |   "email": "john.doe@email.com",
+    |   "phone": "+14155552671",
+    |   "dateOfBirth": "1985-05-20"
+    | }
+  h3 Listar Pacientes
+  +endpoint('GET', '/pacientes', 'ROLE_PHYSIO', 'Lista todos os pacientes associados ao fisioterapeuta autenticado.')
